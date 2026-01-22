@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Road Inventory</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+</head>
+<body onload="loadRoadList()">
+
+<div class="container">
+  <h1>Road Inventory System</h1>
+
+  <label>Enter Road ID *</label>
+  <input type="text" id="roadIdInput">
+
+  <button type="button" onclick="saveRoadId()">Continue</button>
+
+  <h3>Previous Road IDs</h3>
+  <ul id="roadList"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

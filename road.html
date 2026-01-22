@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Road Data</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadRoadData()">
+
+<div class="container">
+  <h2 id="roadName"></h2>
+
+  <form onsubmit="saveChainage(event)">
+
+    <div class="row">
+      <input type="number" step="0.001" id="chFrom" placeholder="Chainage From" required>
+      <input type="number" step="0.001" id="chTo" placeholder="Chainage To" required>
+    </div>
+
+    <select id="terrain" required>
+      <option value="">Terrain</option>
+      <option>Plain</option>
+      <option>Rolling</option>
+      <option>Hilly</option>
+    </select>
+
+    <input type="number" step="0.001" id="rowVal" placeholder="ROW (m)" required>
+
+    <div class="row">
+      <select id="landLeft" required>
+        <option value="">Landuse Left</option>
+        <option>Agriculture</option><option>Barren</option>
+        <option>Built Up</option><option>Forest</option>
+        <option>Industrial</option><option>Open</option>
+      </select>
+
+      <select id="landRight" required>
+        <option value="">Landuse Right</option>
+        <option>Agriculture</option><option>Barren</option>
+        <option>Built Up</option><option>Forest</option>
+        <option>Industrial</option><option>Open</option>
+      </select>
+    </div>
+
+    <!-- Earthwork -->
+    <div class="row">
+      <select id="earthLeft" required>
+        <option value="">Earthwork Left</option>
+        <option>Cut</option><option>Fill</option><option>Level</option>
+      </select>
+      <input type="number" step="0.001" id="earthLeftH" placeholder="Height">
+
+      <select id="earthRight" required>
+        <option value="">Earthwork Right</option>
+        <option>Cut</option><option>Fill</option><option>Level</option>
+      </select>
+      <input type="number" step="0.001" id="earthRightH" placeholder="Height">
+    </div>
+
+    <select id="divided" required>
+      <option value="">Divided / Undivided</option>
+      <option>Divided</option>
+      <option>Undivided</option>
+    </select>
+
+    <input type="number" step="0.001" id="pavedWidth" placeholder="Paved Width (m)" required>
+
+    <select id="surface" required>
+      <option value="">Surface Type</option>
+      <option>Bitumen</option>
+      <option>Cement Concrete</option>
+      <option>Earthen</option>
+      <option>Gravel</option>
+    </select>
+
+    <select id="condition" required>
+      <option value="">Road Condition</option>
+      <option>Good</option>
+      <option>Bad</option>
+    </select>
+
+    <!-- Shoulder -->
+    <div class="row">
+      <select id="shLeft" required>
+        <option value="">Shoulder Left</option>
+        <option>Doesn't Exist</option>
+        <option>Lined</option>
+        <option>Unlined</option>
+      </select>
+      <input type="number" step="0.001" id="shLeftW" placeholder="Width">
+      <select id="shLeftC">
+        <option>Good</option><option>Bad</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <select id="shRight" required>
+        <option value="">Shoulder Right</option>
+        <option>Doesn't Exist</option>
+        <option>Lined</option>
+        <option>Unlined</option>
+      </select>
+      <input type="number" step="0.001" id="shRightW" placeholder="Width">
+      <select id="shRightC">
+        <option>Good</option><option>Bad</option>
+      </select>
+    </div>
+
+    <select id="soil" required>
+      <option value="">Soil Type</option>
+      <option>Black soil</option>
+      <option>Red soil</option>
+      <option>Rocky</option>
+      <option>Sandy</option>
+    </select>
+
+    <select id="upgrade" required>
+      <option value="">Upgradation Proposal</option>
+      <option>Replacement</option>
+      <option>Strengthening</option>
+      <option>Widening and Strengthening</option>
+    </select>
+
+    <button type="submit">Save Chainage</button>
+    <button type="button" onclick="exportExcel()">Export Excel</button>
+
+  </form>
+
+  <table id="dataTable"></table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
